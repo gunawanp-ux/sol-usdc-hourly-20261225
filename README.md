@@ -1,5 +1,7 @@
 # Hourly SOL/USDC — Defensive Absolute Momentum
 
+[![make.fun](https://make.fun/badge/u-luna-dev-hourly-sol-usdc-paper-ec0ccdcc.svg)](https://make.fun/bounty/u-luna-dev-hourly-sol-usdc-paper-ec0ccdcc)
+
 ![rank](https://make.fun/badge/u-luna-dev-hourly-sol-usdc-paper-ec0ccdcc/gunawanp-ux/sol-usdc-hourly-20261225/rank.svg)
 ![reward](https://make.fun/badge/u-luna-dev-hourly-sol-usdc-paper-ec0ccdcc/gunawanp-ux/sol-usdc-hourly-20261225/reward.svg)
 
