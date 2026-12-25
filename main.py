@@ -178,21 +178,23 @@ class HourlyBot:
                 eligible.append((sym, sig))
         eligible.sort(key=lambda kv: (-kv[1]["quality"], kv[0]))
         # SOL and JITOSOL are near-perfectly correlated; holding both
-        # wastes a slot and invites churn between them. Keep only the
-        # higher-quality one, unless it is already held and close.
+        # wastes a slot and invites churn between them. Keep only one,
+        # and let a held incumbent keep the slot unless the other
+        # scores 30% better.
+        sol_cluster = ("SOL", "JITOSOL")
+        held_cluster = [s for s in sol_cluster if s in self.holdings]
+        if held_cluster:
+            incumbent = held_cluster[0]
+            eligible = [
+                (s, g) for s, g in eligible
+                if s not in sol_cluster or s == incumbent
+                or incumbent not in signals
+                or g["quality"] > 1.3 * signals[incumbent]["quality"]]
         chosen = []
-        sol_cluster = {"SOL", "JITOSOL"}
         for sym, sig in eligible:
             if sym in sol_cluster and any(s in sol_cluster
                                           for s, _ in chosen):
-                held_cluster = [s for s, _ in chosen
-                                if s in sol_cluster and s in self.holdings]
-                if not held_cluster:
-                    continue
-                incumbent = held_cluster[0]
-                if sig["quality"] < 1.3 * signals[incumbent]["quality"]:
-                    continue
-                chosen = [(s, g) for s, g in chosen if s != incumbent]
+                continue
             chosen.append((sym, sig))
             if len(chosen) == 3:
                 break
